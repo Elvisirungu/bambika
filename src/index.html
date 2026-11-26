@@ -2,10 +2,190 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>BambikaLanding</title>
+  <title>Bambika Restaurant | Authentic Kenyan Flavors, Warm Hospitality in Nairobi</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experience authentic Kenyan cuisine at Bambika Restaurant in Westlands, Nairobi. Nyama choma, Swahili classics, and signature cocktails. Book your table today.">
+  <meta name="keywords" content="Bambika Restaurant, Nairobi restaurant, Kenyan food, nyama choma, Swahili cuisine, Westlands dining, restaurant reservation, Kenyan hospitality">
+  <meta name="author" content="Bambika Restaurant">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bambika.co.ke/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bambika.co.ke/">
+  <meta property="og:title" content="Bambika Restaurant | Authentic Kenyan Flavors">
+  <meta property="og:description" content="Experience authentic Kenyan cuisine at Bambika Restaurant in Westlands, Nairobi. Nyama choma, Swahili classics, and signature cocktails.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=630&fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bambika Restaurant dining area with warm Kenyan hospitality">
+  <meta property="og:site_name" content="Bambika Restaurant">
+  <meta property="og:locale" content="en_KE">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://bambika.co.ke/">
+  <meta name="twitter:title" content="Bambika Restaurant | Authentic Kenyan Flavors">
+  <meta name="twitter:description" content="Experience authentic Kenyan cuisine at Bambika Restaurant in Westlands, Nairobi.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=630&fit=crop">
+  <meta name="twitter:image:alt" content="Bambika Restaurant dining area">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#C2410C">
+  <meta name="msapplication-TileColor" content="#C2410C">
+
+  <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Preconnect for external resources -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts: Plus Jakarta Sans (UI) + Playfair Display (headlines) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+
+  <!-- DNS Prefetch for performance -->
+  <link rel="dns-prefetch" href="https://wa.me">
+  <link rel="dns-prefetch" href="https://www.google.com">
+
+  <!-- JSON-LD Structured Data - Restaurant Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Bambika Restaurant",
+    "description": "Authentic Kenyan flavors and warm hospitality in Westlands, Nairobi. Specializing in nyama choma, Swahili classics, and signature cocktails.",
+    "url": "https://bambika.co.ke",
+    "telephone": "+254-712-345-678",
+    "email": "hello@bambika.co.ke",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Westlands",
+      "addressLocality": "Nairobi",
+      "addressRegion": "Nairobi County",
+      "addressCountry": "KE",
+      "postalCode": "00100"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -1.2636,
+      "longitude": 36.8062
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "11:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "10:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "10:00",
+        "closes": "23:00"
+      }
+    ],
+    "priceRange": "KES",
+    "servesCuisine": ["Kenyan", "Swahili", "African", "Nyama Choma"],
+    "hasMenu": "https://bambika.co.ke/#menu",
+    "acceptsReservations": true,
+    "currenciesAccepted": "KES",
+    "paymentAccepted": "Cash, Credit Card, M-Pesa",
+    "areaServed": "Nairobi, Kenya",
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Outdoor Seating",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Private Dining",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "WiFi",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Wheelchair Accessible",
+        "value": true
+      }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD Structured Data - LocalBusiness (additional) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://bambika.co.ke/#business",
+    "name": "Bambika Restaurant",
+    "description": "Authentic Kenyan restaurant in Westlands, Nairobi",
+    "url": "https://bambika.co.ke",
+    "telephone": "+254-712-345-678",
+    "email": "hello@bambika.co.ke",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Westlands",
+      "addressLocality": "Nairobi",
+      "addressRegion": "Nairobi County",
+      "addressCountry": "KE",
+      "postalCode": "00100"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -1.2636,
+      "longitude": 36.8062
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "11:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday", "Saturday"],
+        "opens": "10:00",
+        "closes": "23:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "10:00",
+        "closes": "23:00"
+      }
+    ],
+    "priceRange": "KES 1000-5000",
+    "currenciesAccepted": "KES",
+    "paymentAccepted": "Cash, Credit Card, M-Pesa",
+    "sameAs": [
+      "https://instagram.com/bambikarestaurant",
+      "https://facebook.com/bambikarestaurant",
+      "https://twitter.com/bambikarestaurant"
+    ]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

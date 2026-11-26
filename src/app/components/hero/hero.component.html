@@ -1,0 +1,180 @@
+<!-- Background Image with Parallax -->
+<div
+  class="absolute inset-0 z-0 overflow-hidden"
+  aria-hidden="true"
+>
+  <img
+    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80"
+    alt=""
+    class="w-full h-full object-cover"
+    [style.transform]="heroBackgroundStyle().transform"
+    [style.opacity]="heroBackgroundStyle().opacity"
+    loading="eager"
+    width="1920"
+    height="1080"
+  />
+  <!-- Gradient Overlay -->
+  <div
+    class="absolute inset-0 overlay-dark"
+    [style.opacity]="contentOpacity()"
+  ></div>
+  <!-- Subtle Pattern Overlay -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23D97706\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2V6h4V4h-4zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50" aria-hidden="true"></div>
+</div>
+
+<!-- Floating Decorative Elements -->
+<div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+  <div class="absolute top-1/4 left-10 w-32 h-32 bg-gold/10 rounded-full blur-3xl animate-pulse-slow"></div>
+  <div class="absolute bottom-1/4 right-10 w-48 h-48 bg-terracotta/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-terracotta/5 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 4s;"></div>
+</div>
+
+<!-- Main Content -->
+<div class="relative z-10 w-full section-container">
+  <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center section">
+    <!-- Left Column: Text Content -->
+    <div class="text-center lg:text-left" [style.opacity]="contentOpacity()">
+      <!-- Location & Hours Badge -->
+      <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full glass border-white/20 mb-6 animate-fade-in-up">
+        <div class="flex items-center gap-2 text-cream">
+          <lucide-angular [img]="MapPin" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+          <span class="font-medium text-sm">{{ restaurant.address }}</span>
+        </div>
+        <span class="w-px h-6 bg-white/20" aria-hidden="true"></span>
+        <div class="flex items-center gap-2 text-cream">
+          <lucide-angular [img]="Clock" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+          <span class="font-medium text-sm">
+            {{ restaurant.openingHours.weekdays }} • Weekends {{ restaurant.openingHours.weekends }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="section-title text-cream lg:text-left mx-0 lg:mx-auto">
+        Authentic Kenyan Flavors,
+        <br />
+        <span class="text-gold">Warm Hospitality</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="section-subtitle text-cream/90 lg:mx-0 animate-fade-in-up stagger-2">
+        Experience the heart of Nairobi's culinary heritage. From sizzling nyama choma to aromatic Swahili classics, every dish tells a story.
+      </p>
+
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 mb-10 animate-fade-in-up stagger-3">
+        <div class="flex items-center gap-2 text-cream/80">
+          <lucide-angular [img]="Star" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+          <span class="font-medium">4.9★ Google Reviews</span>
+        </div>
+        <div class="flex items-center gap-2 text-cream/80">
+          <lucide-angular [img]="ChefHat" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+          <span class="font-medium">15+ Years Excellence</span>
+        </div>
+        <div class="flex items-center gap-2 text-cream/80">
+          <lucide-angular [img]="Sparkles" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+          <span class="font-medium">Locally Sourced</span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 animate-fade-in-up stagger-4">
+        <button
+          (click)="scrollToReservation()"
+          class="btn btn-gold btn-lg"
+          [attr.aria-label]="'Book a Table'"
+        >
+          <lucide-angular [img]="ChefHat" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+          <span>Book a Table</span>
+        </button>
+        <button
+          (click)="scrollToMenu()"
+          class="btn btn-secondary btn-lg"
+          [attr.aria-label]="'View Signature Dishes'"
+        >
+          <span>View Signature Dishes</span>
+          <lucide-angular [img]="ArrowRight" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+        </button>
+      </div>
+
+      <!-- WhatsApp Quick Order -->
+      <button
+        (click)="openWhatsApp()"
+        class="mt-8 inline-flex items-center gap-3 px-6 py-3 text-sm font-medium text-cream/80 hover:text-cream transition-colors animate-fade-in-up stagger-5"
+        [attr.aria-label]="'Quick order via WhatsApp'"
+      >
+        <lucide-angular [img]="Sparkles" class="w-5 h-5 text-gold" aria-hidden="true"></lucide-angular>
+        <span>Quick Order via WhatsApp</span>
+        <lucide-angular [img]="ArrowRight" class="w-4 h-4 text-gold" aria-hidden="true"></lucide-angular>
+      </button>
+    </div>
+
+    <!-- Right Column: Featured Dish Showcase -->
+    <div class="relative" [style.opacity]="contentOpacity()">
+      <!-- Featured Dish Card -->
+      <article class="card-elevated animate-fade-in-up stagger-3">
+        <!-- Dish Image -->
+        <div class="relative aspect-[4/3] overflow-hidden img-hover-zoom">
+          <img
+            [src]="featuredDish.image"
+            [alt]="featuredDish.name"
+            class="img-cover"
+            loading="lazy"
+            width="600"
+            height="450"
+          />
+          <!-- Badge Overlay -->
+          <div class="absolute top-4 left-4 flex flex-col gap-2">
+            <span class="badge badge-gold">
+              Chef's Special
+            </span>
+            <span class="badge badge-primary">
+              {{ featuredDish.price }}
+            </span>
+          </div>
+          <!-- Rating Overlay -->
+          <div class="absolute bottom-4 right-4 flex items-center gap-1 px-3 py-2 glass-dark rounded-full">
+            <lucide-angular [img]="Star" class="w-4 h-4 text-gold fill-current" aria-hidden="true"></lucide-angular>
+            <span class="text-sm font-semibold text-cream">{{ featuredDish.rating }}</span>
+          </div>
+        </div>
+
+        <!-- Dish Details -->
+        <div class="p-6 lg:p-8">
+          <h3 class="text-2xl lg:text-3xl font-bold text-charcoal mb-3">{{ featuredDish.name }}</h3>
+          <p class="text-warm-gray mb-6 leading-relaxed">{{ featuredDish.description }}</p>
+
+          <!-- Dietary Tags -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            @for (tag of featuredDish.tags; track tag) {
+              <span class="badge badge-primary">
+                {{ tag }}
+              </span>
+            }
+          </div>
+
+          <!-- Order Button -->
+          <button
+            (click)="openWhatsApp()"
+            class="btn btn-primary w-full"
+            [attr.aria-label]="'Order ' + featuredDish.name + ' via WhatsApp'"
+          >
+            <lucide-angular [img]="Sparkles" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+            <span>Order This Dish</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Floating Accent Shapes -->
+      <div class="absolute -top-4 -right-4 w-24 h-24 bg-gold/20 rounded-full blur-2xl" aria-hidden="true"></div>
+      <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-terracotta/20 rounded-full blur-2xl" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll Indicator -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce-slow" aria-hidden="true">
+  <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+    <div class="w-1.5 h-1.5 bg-gold rounded-full"></div>
+  </div>
+</div>

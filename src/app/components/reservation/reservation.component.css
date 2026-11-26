@@ -1,0 +1,120 @@
+@layer utilities {
+  /* Benefits data (used in template) */
+  /* This is just for reference - actual data is in component */
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up,
+    .animate-slide-down {
+      animation: none;
+      opacity: 1;
+    }
+
+    .animate-spin {
+      animation: none;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      transition: none;
+    }
+  }
+
+  /* Focus Styles */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+
+  /* Custom select arrow */
+  select.appearance-none {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 1.5rem;
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+
+  select.appearance-none:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C2410C'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  }
+
+  /* Input placeholder colors */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--gray-400);
+  }
+
+  /* Date input styling */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  /* Error state animations */
+  .border-red-300 {
+    animation: shake 0.3s ease-in-out;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  /* Success/Error message animation */
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out forwards;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Form group spacing */
+  .form-group {
+    animation: fadeInUp 0.5s ease-out backwards;
+  }
+
+  .form-group:nth-child(1) { animation-delay: 100ms; }
+  .form-group:nth-child(2) { animation-delay: 150ms; }
+  .form-group:nth-child(3) { animation-delay: 200ms; }
+  .form-group:nth-child(4) { animation-delay: 250ms; }
+  .form-group:nth-child(5) { animation-delay: 300ms; }
+  .form-group:nth-child(6) { animation-delay: 350ms; }
+  .form-group:nth-child(7) { animation-delay: 400ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form-group {
+      animation: none;
+    }
+  }
+}
+
+/* Component-specific benefits (reference for template) */
+/*
+  benefits = [
+    { icon: CheckCircle, title: 'Instant Confirmation', description: 'Real-time availability' },
+    { icon: Users, title: 'Flexible Seating', description: 'Indoor & outdoor options' },
+    { icon: Clock, title: 'Easy Changes', description: 'Modify up to 2 hrs before' },
+    { icon: MessageSquare, title: 'WhatsApp Updates', description: 'Instant notifications' }
+  ];
+*/

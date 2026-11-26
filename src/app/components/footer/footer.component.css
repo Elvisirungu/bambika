@@ -1,0 +1,63 @@
+@layer utilities {
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up {
+      animation: none;
+      opacity: 1;
+    }
+
+    button,
+    a {
+      transition: none;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Focus Styles */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Input styles */
+  input[type="email"] {
+    transition: all 0.2s ease;
+  }
+
+  input[type="email"]::placeholder {
+    color: var(--gray-500);
+  }
+
+  /* Back to top button */
+  .fixed.bottom-8.right-8 {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+  }
+
+  .fixed.bottom-8.right-8.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Newsletter form */
+  form .flex-1:focus-within {
+    border-color: var(--gold);
+  }
+}
+
+/* Show back-to-top button on scroll */
+@media (min-width: 768px) {
+  .scroll-visible .fixed.bottom-8.right-8 {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}

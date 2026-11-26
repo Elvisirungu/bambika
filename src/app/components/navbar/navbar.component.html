@@ -1,0 +1,119 @@
+<nav [class]="navbarClasses()" role="navigation" aria-label="Main navigation">
+  <div class="section-container">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo/Brand -->
+      <a
+        href="#"
+        class="flex items-center gap-3"
+        [attr.aria-label]="restaurantName + ' - Home'"
+        (click)="scrollToSection('hero'); $event.preventDefault()"
+      >
+        <lucide-angular [img]="Utensils" class="w-9 h-9 text-terracotta" aria-hidden="true"></lucide-angular>
+        <span class="text-2xl font-display font-bold" [class]="logoClasses()">{{ restaurantName }}</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-1">
+        <a
+          href="#menu"
+          class="nav-link text-warm-gray hover:text-charcoal"
+          (click)="scrollToSection('menu'); $event.preventDefault()"
+        >
+          Signature Menu
+        </a>
+        <a
+          href="#testimonials"
+          class="nav-link text-warm-gray hover:text-charcoal"
+          (click)="scrollToSection('testimonials'); $event.preventDefault()"
+        >
+          Reviews
+        </a>
+        <a
+          href="#reservation"
+          class="nav-link text-warm-gray hover:text-charcoal"
+          (click)="scrollToSection('reservation'); $event.preventDefault()"
+        >
+          Reserve
+        </a>
+      </div>
+
+      <!-- Desktop CTA Buttons -->
+      <div class="hidden lg:flex items-center gap-3">
+        <button
+          (click)="openWhatsApp()"
+          class="btn btn-outline btn-sm"
+          [attr.aria-label]="'Order via WhatsApp'"
+        >
+          <lucide-angular [img]="MessageSquare" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+          <span>Order via WhatsApp</span>
+        </button>
+        <button
+          (click)="scrollToSection('reservation')"
+          class="btn btn-gold btn-sm"
+          [attr.aria-label]="'Reserve a Table'"
+        >
+          <lucide-angular [img]="Calendar" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+          <span>Reserve a Table</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="lg:hidden p-2 rounded-xl text-charcoal hover:bg-warm-gray/10 transition-colors"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        [attr.aria-label]="isMobileMenuOpen() ? 'Close menu' : 'Open menu'"
+        aria-controls="mobile-menu"
+      >
+        <lucide-angular [img]="isMobileMenuOpen() ? X : Menu" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMobileMenuOpen()) {
+    <div id="mobile-menu" class="lg:hidden animate-slide-down border-t border-warm-gray/10 px-4 sm:px-6 lg:px-8 pb-6">
+      <div class="flex flex-col gap-2 max-w-7xl mx-auto pt-4">
+        <a
+          href="#menu"
+          class="px-4 py-3 text-warm-gray hover:text-charcoal hover:bg-warm-gray/5 rounded-xl transition-colors font-medium"
+          (click)="scrollToSection('menu'); $event.preventDefault()"
+        >
+          Signature Menu
+        </a>
+        <a
+          href="#testimonials"
+          class="px-4 py-3 text-warm-gray hover:text-charcoal hover:bg-warm-gray/5 rounded-xl transition-colors font-medium"
+          (click)="scrollToSection('testimonials'); $event.preventDefault()"
+        >
+          Reviews
+        </a>
+        <a
+          href="#reservation"
+          class="px-4 py-3 text-warm-gray hover:text-charcoal hover:bg-warm-gray/5 rounded-xl transition-colors font-medium"
+          (click)="scrollToSection('reservation'); $event.preventDefault()"
+        >
+          Reserve
+        </a>
+        <div class="flex flex-col gap-3 pt-4 border-t border-warm-gray/10">
+          <button
+            (click)="openWhatsApp()"
+            class="btn btn-outline w-full justify-center"
+            [attr.aria-label]="'Order via WhatsApp'"
+          >
+            <lucide-angular [img]="MessageSquare" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+            <span>Order via WhatsApp</span>
+          </button>
+          <button
+            (click)="scrollToSection('reservation')"
+            class="btn btn-gold w-full justify-center"
+            [attr.aria-label]="'Reserve a Table'"
+          >
+            <lucide-angular [img]="Calendar" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+            <span>Reserve a Table</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</nav>

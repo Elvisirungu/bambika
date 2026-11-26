@@ -20,10 +20,16 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('bambika-landing');
   });
 
-  it('should render title', () => {
+  it('should render navbar, hero, menu, testimonials, reservation, and footer', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, bambika-landing');
+
+    expect(compiled.querySelector('app-navbar')).toBeTruthy();
+    expect(compiled.querySelector('app-hero')).toBeTruthy();
+    expect(compiled.querySelector('app-signature-menu')).toBeTruthy();
+    expect(compiled.querySelector('app-testimonials')).toBeTruthy();
+    expect(compiled.querySelector('app-reservation')).toBeTruthy();
+    expect(compiled.querySelector('app-footer')).toBeTruthy();
   });
 });

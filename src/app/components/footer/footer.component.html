@@ -1,0 +1,208 @@
+<footer class="relative overflow-hidden section bg-charcoal text-cream pt-20 lg:pt-28">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23D97706\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" aria-hidden="true"></div>
+
+  <!-- Gradient Accent -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-terracotta to-transparent" aria-hidden="true"></div>
+
+  <div class="relative section-container">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12 lg:mb-16">
+      <!-- Brand Column -->
+      <div class="lg:col-span-1">
+        <a href="#" class="flex items-center gap-2 mb-6" [attr.aria-label]="restaurant.name + ' - Home'">
+          <lucide-angular [img]="Utensils" class="w-10 h-10 text-terracotta" aria-hidden="true"></lucide-angular>
+          <span class="text-2xl font-display font-bold text-cream">{{ restaurant.name }}</span>
+        </a>
+        <p class="text-gray-400 text-base leading-relaxed mb-6">
+          {{ restaurant.tagline }}. Serving Nairobi with passion since 2009.
+        </p>
+
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a
+            (click)="openSocial('instagram')"
+            class="w-10 h-10 rounded-xl glass border-white/10 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold/50 transition-all duration-300"
+            [attr.aria-label]="'Follow us on Instagram'"
+            rel="noopener noreferrer"
+            tabindex="0"
+            role="button"
+          >
+            <lucide-angular [img]="Instagram" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+          </a>
+          <a
+            (click)="openSocial('facebook')"
+            class="w-10 h-10 rounded-xl glass border-white/10 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold/50 transition-all duration-300"
+            [attr.aria-label]="'Follow us on Facebook'"
+            rel="noopener noreferrer"
+            tabindex="0"
+            role="button"
+          >
+            <lucide-angular [img]="Facebook" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+          </a>
+          <a
+            (click)="openSocial('twitter')"
+            class="w-10 h-10 rounded-xl glass border-white/10 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold/50 transition-all duration-300"
+            [attr.aria-label]="'Follow us on Twitter'"
+            rel="noopener noreferrer"
+            tabindex="0"
+            role="button"
+          >
+            <lucide-angular [img]="Twitter" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact & Location -->
+      <div class="lg:col-span-1">
+        <h3 class="text-lg font-semibold text-cream mb-6">Visit Us</h3>
+        <address class="not-italic space-y-4 text-gray-400">
+          <div class="flex items-start gap-3">
+            <lucide-angular [img]="MapPin" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true"></lucide-angular>
+            <div>
+              <p class="font-medium text-cream">{{ restaurant.address }}</p>
+              <button
+                (click)="openGoogleMaps()"
+                class="text-sm text-gold hover:text-gold-light transition-colors inline-flex items-center gap-1 mt-1"
+                [attr.aria-label]="'View on Google Maps'"
+              >
+                <span>View on Maps</span>
+                <lucide-angular [img]="MapPin" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <lucide-angular [img]="Phone" class="w-5 h-5 text-gold flex-shrink-0" aria-hidden="true"></lucide-angular>
+            <a
+              (click)="openPhone()"
+              class="hover:text-gold transition-colors"
+              [attr.aria-label]="'Call us'"
+              href="tel:{{ restaurant.phone }}"
+            >
+              {{ restaurant.phone }}
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <lucide-angular [img]="Mail" class="w-5 h-5 text-gold flex-shrink-0" aria-hidden="true"></lucide-angular>
+            <a
+              (click)="openEmail()"
+              class="hover:text-gold transition-colors"
+              [attr.aria-label]="'Email us'"
+              href="mailto:{{ restaurant.email }}"
+            >
+              {{ restaurant.email }}
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <lucide-angular [img]="Instagram" class="w-5 h-5 text-gold flex-shrink-0" aria-hidden="true"></lucide-angular>
+            <button
+              (click)="openWhatsApp()"
+              class="hover:text-gold transition-colors text-left"
+              [attr.aria-label]="'Message us on WhatsApp'"
+            >
+              <span class="text-sm">WhatsApp: {{ restaurant.phone }}</span>
+            </button>
+          </div>
+        </address>
+      </div>
+
+      <!-- Opening Hours -->
+      <div class="lg:col-span-1">
+        <h3 class="text-lg font-semibold text-cream mb-6">Opening Hours</h3>
+        <dl class="space-y-3 text-gray-400">
+          <div class="flex justify-between items-center py-2 border-b border-white/10">
+            <dt class="font-medium text-cream">Monday - Thursday</dt>
+            <dd class="text-right">{{ restaurant.openingHours.weekdays }}</dd>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-white/10">
+            <dt class="font-medium text-cream">Friday - Saturday</dt>
+            <dd class="text-right">{{ restaurant.openingHours.weekends }}</dd>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-white/10">
+            <dt class="font-medium text-cream">Sunday & Holidays</dt>
+            <dd class="text-right">{{ restaurant.openingHours.holidays }}</dd>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <dt class="font-medium text-cream">Kitchen Closes</dt>
+            <dd class="text-right text-gold">30 min before closing</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Quick Links & Newsletter -->
+      <div class="lg:col-span-1">
+        <h3 class="text-lg font-semibold text-cream mb-6">Quick Links</h3>
+        <nav class="space-y-3 mb-8" aria-label="Footer navigation">
+          <a href="#menu" class="block text-gray-400 hover:text-gold transition-colors">Signature Menu</a>
+          <a href="#testimonials" class="block text-gray-400 hover:text-gold transition-colors">Guest Reviews</a>
+          <a href="#reservation" class="block text-gray-400 hover:text-gold transition-colors">Reserve a Table</a>
+          <a href="#" class="block text-gray-400 hover:text-gold transition-colors">Private Events</a>
+          <a href="#" class="block text-gray-400 hover:text-gold transition-colors">Gift Cards</a>
+          <a href="#" class="block text-gray-400 hover:text-gold transition-colors">Careers</a>
+        </nav>
+
+        <!-- Newsletter Signup -->
+        <div class="border-t border-white/10 pt-6">
+          <h4 class="text-sm font-semibold text-cream mb-3">Stay Updated</h4>
+          <p class="text-gray-500 text-sm mb-4">Get special offers & event notifications</p>
+          <form class="flex gap-2" (submit)="onNewsletterSubmit($event)">
+            <label for="email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="your@email.com"
+              required
+              class="input bg-white/5 border-white/10 placeholder-gray-500 focus:border-gold focus:bg-white/10 text-sm"
+              aria-label="Email address for newsletter"
+            />
+            <button
+              type="submit"
+              class="btn btn-gold btn-sm whitespace-nowrap"
+              [attr.aria-label]="'Subscribe to newsletter'"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-white/10 mb-8"></div>
+
+    <!-- Bottom Bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Copyright -->
+      <p class="text-gray-500 text-sm text-center md:text-left">
+        &copy; {{ currentYear }} {{ restaurant.name }}. All rights reserved.
+      </p>
+
+      <!-- Legal Links -->
+      <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+        <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">Privacy Policy</a>
+        <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">Terms of Service</a>
+        <a href="#" class="text-gray-500 hover:text-gold transition-colors text-sm">Cookie Policy</a>
+      </div>
+
+      <!-- Back to Top -->
+      <button
+        (click)="scrollToTop()"
+        class="md:hidden w-10 h-10 rounded-xl glass border-white/10 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold/50 transition-all duration-300 mx-auto"
+        [attr.aria-label]="'Scroll to top'"
+      >
+        <lucide-angular [img]="ChevronUp" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+      </button>
+    </div>
+
+    <!-- Desktop Back to Top -->
+    <button
+      (click)="scrollToTop()"
+      class="hidden md:block fixed bottom-8 right-8 w-12 h-12 rounded-full bg-terracotta text-cream flex items-center justify-center shadow-lg shadow-terracotta/30 hover:bg-terracotta-light hover:scale-105 transition-all duration-300 z-40"
+      [attr.aria-label]="'Scroll to top'"
+    >
+      <lucide-angular [img]="ChevronUp" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+    </button>
+  </div>
+</footer>

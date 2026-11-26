@@ -1,0 +1,59 @@
+@layer utilities {
+  /* Carousel dot styles */
+  .carousel-dot {
+    transition: all 0.3s ease;
+  }
+
+  .carousel-dot:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up {
+      animation: none;
+      opacity: 1;
+    }
+
+    .flex.transition-transform {
+      transition: none;
+    }
+
+    .group:hover img {
+      transform: none;
+    }
+  }
+
+  /* Focus Styles */
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Ambiance card hover */
+  article.group:hover {
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+  }
+
+  /* Testimonial card */
+  article.bg-white\/5 {
+    transition: all 0.3s ease;
+  }
+
+  article.bg-white\/5:hover {
+    border-color: var(--terracotta) / 50%;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* Custom scrollbar hide for carousel */
+.overflow-hidden > div {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.overflow-hidden > div::-webkit-scrollbar {
+  display: none;
+}

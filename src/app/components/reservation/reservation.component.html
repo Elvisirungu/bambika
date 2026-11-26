@@ -1,0 +1,374 @@
+<section id="reservation" class="relative section bg-cream">
+  <!-- Background Accent -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23C2410C\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" aria-hidden="true"></div>
+
+  <div class="relative section-container">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <!-- Left Column: Info & Contact -->
+      <div class="animate-fade-in-up">
+        <span class="section-tag bg-terracotta/10 text-terracotta border-terracotta/20">
+          <lucide-angular [img]="Calendar" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+          Reserve Your Table
+        </span>
+        <h2 class="section-title">
+          Book a Memorable
+          <br />
+          <span class="text-terracotta">Dining Experience</span>
+        </h2>
+        <p class="section-subtitle max-w-xl mx-0 lg:mx-auto">
+          Secure your spot at Nairobi's favorite Kenyan restaurant. We'll confirm your reservation within minutes.
+        </p>
+
+        <!-- Contact Options -->
+        <div class="space-y-4 mb-8">
+          <div class="card-hover p-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+                <lucide-angular [img]="Phone" class="w-6 h-6 text-terracotta" aria-hidden="true"></lucide-angular>
+              </div>
+              <div>
+                <p class="text-sm text-warm-gray">Call to Reserve</p>
+                <a href="tel:{{ restaurant.phone }}" class="font-semibold text-charcoal hover:text-terracotta transition-colors">{{ restaurant.phone }}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-hover p-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0">
+                <lucide-angular [img]="MessageSquare" class="w-6 h-6 text-gold" aria-hidden="true"></lucide-angular>
+              </div>
+              <div>
+                <p class="text-sm text-warm-gray">WhatsApp Booking</p>
+                <button (click)="openWhatsApp()" class="font-semibold text-charcoal hover:text-terracotta transition-colors">Quick & Easy</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-hover p-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+                <lucide-angular [img]="Mail" class="w-6 h-6 text-green-600" aria-hidden="true"></lucide-angular>
+              </div>
+              <div>
+                <p class="text-sm text-warm-gray">Email Us</p>
+                <a href="mailto:{{ restaurant.email }}" class="font-semibold text-charcoal hover:text-terracotta transition-colors">{{ restaurant.email }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="grid grid-cols-2 gap-4">
+          @for (benefit of benefits; track benefit.icon) {
+            <div class="card-hover p-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+                  <lucide-angular [img]="benefit.icon" class="w-5 h-5 text-terracotta" aria-hidden="true"></lucide-angular>
+                </div>
+                <div>
+                  <p class="font-medium text-charcoal">{{ benefit.title }}</p>
+                  <p class="text-sm text-warm-gray">{{ benefit.description }}</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Reservation Form / Confirmation -->
+      <div class="animate-fade-in-up stagger-1">
+        <div class="card-elevated p-6 sm:p-8">
+          <!-- Confirmation Summary -->
+          @if (confirmationData()) {
+            <div class="animate-fade-in-up" role="status" aria-live="polite">
+              <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 flex items-start gap-3">
+                <lucide-angular [img]="CheckCircle" class="w-5 h-5 flex-shrink-0 mt-0.5" aria-hidden="true"></lucide-angular>
+                <div>
+                  <p class="font-medium text-lg">Reservation Confirmed!</p>
+                  <p class="text-sm">We've received your request and will confirm shortly.</p>
+                </div>
+              </div>
+
+              <!-- Confirmation Details -->
+              <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <h3 class="font-semibold text-charcoal mb-4 flex items-center gap-2">
+                  <lucide-angular [img]="Calendar" class="w-5 h-5 text-terracotta" aria-hidden="true"></lucide-angular>
+                  Reservation Details
+                </h3>
+                <dl class="space-y-3 text-sm">
+                  <div class="flex justify-between">
+                    <dt class="text-warm-gray">Guest Name</dt>
+                    <dd class="font-medium text-charcoal">{{ confirmationData()!.guestName }}</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-warm-gray">Phone</dt>
+                    <dd class="font-medium text-charcoal">{{ confirmationData()!.phone }}</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-warm-gray">Party Size</dt>
+                    <dd class="font-medium text-charcoal">{{ confirmationData()!.partySize }} Guest{{ confirmationData()!.partySize > 1 ? 's' : '' }}</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-warm-gray">Date</dt>
+                    <dd class="font-medium text-charcoal">{{ formatDate(confirmationData()!.date) }}</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-warm-gray">Time</dt>
+                    <dd class="font-medium text-charcoal">{{ formatTime(confirmationData()!.timeSlot) }}</dd>
+                  </div>
+                  @if (confirmationData()!.specialRequests) {
+                    <div class="flex justify-between">
+                      <dt class="text-warm-gray">Special Requests</dt>
+                      <dd class="font-medium text-charcoal">{{ confirmationData()!.specialRequests }}</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
+
+              <!-- WhatsApp Confirmation Button -->
+              <button
+                (click)="openWhatsAppConfirmation()"
+                class="btn btn-primary w-full"
+              >
+                <lucide-angular [img]="MessageSquare" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+                <span>Confirm on WhatsApp</span>
+                <lucide-angular [img]="Send" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+              </button>
+
+              <p class="text-center text-sm text-warm-gray mt-4">Click to open WhatsApp with your reservation details pre-filled</p>
+
+              <!-- New Reservation Button -->
+              <button
+                (click)="startNewReservation()"
+                type="button"
+                class="btn btn-ghost w-full mt-4"
+              >
+                Make Another Reservation
+              </button>
+            </div>
+          } @else {
+            <!-- Reservation Form -->
+            <!-- Success/Error Message -->
+            @if (submitStatus() !== 'idle') {
+              <div class="mb-6 p-4 rounded-xl flex items-start gap-3 animate-slide-down"
+                [class]="submitStatus() === 'success' ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800'">
+                <lucide-angular
+                  [img]="submitStatus() === 'success' ? CheckCircle : AlertCircle"
+                  class="w-5 h-5 flex-shrink-0 mt-0.5"
+                  aria-hidden="true"
+                ></lucide-angular>
+                <div>
+                  <p class="font-medium">{{ submitStatus() === 'success' ? 'Success!' : 'Error' }}</p>
+                  <p class="text-sm">{{ submitMessage() }}</p>
+                </div>
+              </div>
+            }
+
+            <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+              <!-- Honeypot Field (Hidden) -->
+              <input type="text" formControlName="websiteUrl" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <!-- Row 1: Guest Name & Phone -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label for="guestName" class="label">Guest Name <span class="text-terracotta" aria-hidden="true">*</span></label>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="guestName"
+                      formControlName="guestName"
+                      placeholder="John Doe"
+                      class="input"
+                      [class.input-error]="hasError('guestName')"
+                      aria-describedby="guestName-error"
+                      [attr.aria-invalid]="hasError('guestName')"
+                      autocomplete="name"
+                    />
+                    @if (hasError('guestName')) {
+                      <p id="guestName-error" class="form-error" role="alert">
+                        <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                        {{ getErrorMessage('guestName') }}
+                      </p>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="label">Phone Number <span class="text-terracotta" aria-hidden="true">*</span></label>
+                  <div class="relative">
+                    <input
+                      type="tel"
+                      id="phone"
+                      formControlName="phone"
+                      placeholder="+254 712 345 678"
+                      class="input"
+                      [class.input-error]="hasError('phone')"
+                      aria-describedby="phone-error"
+                      [attr.aria-invalid]="hasError('phone')"
+                      autocomplete="tel"
+                    />
+                    @if (hasError('phone')) {
+                      <p id="phone-error" class="form-error" role="alert">
+                        <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                        {{ getErrorMessage('phone') }}
+                      </p>
+                    }
+                  </div>
+                  <p class="form-hint">Format: +254 7XX XXX XXX or 07XX XXX XXX</p>
+                </div>
+              </div>
+
+              <!-- Row 2: Party Size & Date -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label for="partySize" class="label">Party Size <span class="text-terracotta" aria-hidden="true">*</span></label>
+                  <div class="relative">
+                    <select
+                      id="partySize"
+                      formControlName="partySize"
+                      class="select"
+                      [class.input-error]="hasError('partySize')"
+                      aria-describedby="partySize-error"
+                      [attr.aria-invalid]="hasError('partySize')"
+                    >
+                      <option value="" disabled>Select guests</option>
+                      @for (num of partySizeOptions; track num) {
+                        <option [value]="num">{{ num }} Guest{{ num > 1 ? 's' : '' }}</option>
+                      }
+                    </select>
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                      <lucide-angular [img]="Users" class="w-5 h-5 text-warm-gray" aria-hidden="true"></lucide-angular>
+                    </div>
+                    @if (hasError('partySize')) {
+                      <p id="partySize-error" class="form-error" role="alert">
+                        <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                        {{ getErrorMessage('partySize') }}
+                      </p>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="date" class="label">Date <span class="text-terracotta" aria-hidden="true">*</span></label>
+                  <div class="relative">
+                    <input
+                      type="date"
+                      id="date"
+                      formControlName="date"
+                      [min]="minDate()"
+                      [max]="maxDate()"
+                      class="input"
+                      [class.input-error]="hasError('date')"
+                      aria-describedby="date-error"
+                      [attr.aria-invalid]="hasError('date')"
+                    />
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-warm-gray">
+                      <lucide-angular [img]="Calendar" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+                    </div>
+                    @if (hasError('date')) {
+                      <p id="date-error" class="form-error" role="alert">
+                        <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                        {{ getErrorMessage('date') }}
+                      </p>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Time Slot -->
+              <div class="form-group">
+                <label for="timeSlot" class="label">Time Slot <span class="text-terracotta" aria-hidden="true">*</span></label>
+                <div class="relative">
+                  <select
+                    id="timeSlot"
+                    formControlName="timeSlot"
+                    class="select"
+                    [class.input-error]="hasError('timeSlot')"
+                    aria-describedby="timeSlot-error"
+                    [attr.aria-invalid]="hasError('timeSlot')"
+                  >
+                    <option value="" disabled>Select time</option>
+                    @for (slot of timeSlots; track slot) {
+                      <option [value]="slot">{{ slot }}</option>
+                    }
+                  </select>
+                  <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-warm-gray">
+                    <lucide-angular [img]="Clock" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+                  </div>
+                  @if (hasError('timeSlot')) {
+                    <p id="timeSlot-error" class="form-error" role="alert">
+                      <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                      {{ getErrorMessage('timeSlot') }}
+                    </p>
+                  }
+                </div>
+              </div>
+
+              <!-- Special Requests -->
+              <div class="form-group">
+                <label for="specialRequests" class="label">Special Requests</label>
+                <textarea
+                  id="specialRequests"
+                  formControlName="specialRequests"
+                  rows="3"
+                  placeholder="Dietary restrictions, seating preference, celebrations, etc."
+                  class="input resize-none"
+                  [class.input-error]="hasError('specialRequests')"
+                  aria-describedby="requests-error"
+                  [attr.aria-invalid]="hasError('specialRequests')"
+                ></textarea>
+                @if (hasError('specialRequests')) {
+                  <p id="requests-error" class="form-error" role="alert">
+                    <lucide-angular [img]="AlertCircle" class="w-3.5 h-3.5" aria-hidden="true"></lucide-angular>
+                    {{ getErrorMessage('specialRequests') }}
+                  </p>
+                }
+                <p class="form-hint">Maximum 250 characters</p>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                [disabled]="isSubmitting() || cooldownActive()"
+                class="btn btn-primary btn-lg w-full"
+              >
+                @if (isSubmitting()) {
+                  <lucide-angular [img]="Loader2" class="w-6 h-6 animate-spin" aria-hidden="true"></lucide-angular>
+                  <span>Confirming...</span>
+                } @else if (cooldownActive()) {
+                  <lucide-angular [img]="Clock" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+                  <span>Please wait {{ cooldownSeconds() }}s</span>
+                } @else {
+                  <span>Confirm Reservation</span>
+                  <lucide-angular [img]="CheckCircle" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+                }
+              </button>
+
+              <!-- Cooldown Notice -->
+              @if (cooldownActive()) {
+                <p class="text-center text-sm text-warm-gray mt-3">You can submit another request in {{ cooldownSeconds() }} seconds</p>
+              }
+            </form>
+
+            <!-- Policies -->
+            <div class="mt-6 pt-6 border-t border-gray-100 space-y-2 text-sm text-warm-gray">
+              <p class="flex items-center gap-2">
+                <lucide-angular [img]="CheckCircle" class="w-4 h-4 text-green-500" aria-hidden="true"></lucide-angular>
+                Free cancellation up to 2 hours before
+              </p>
+              <p class="flex items-center gap-2">
+                <lucide-angular [img]="CheckCircle" class="w-4 h-4 text-green-500" aria-hidden="true"></lucide-angular>
+                Confirmation sent via WhatsApp & SMS
+              </p>
+              <p class="flex items-center gap-2">
+                <lucide-angular [img]="CheckCircle" class="w-4 h-4 text-green-500" aria-hidden="true"></lucide-angular>
+                Large parties (8+) require deposit
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
