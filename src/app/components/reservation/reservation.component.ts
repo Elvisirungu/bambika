@@ -180,7 +180,7 @@ export class ReservationComponent {
     if (control.errors['required']) return `${this.getFieldLabel(controlName)} is required`;
     if (control.errors['minlength']) return `${this.getFieldLabel(controlName)} must be at least ${control.errors['minlength'].requiredLength} characters`;
     if (control.errors['maxlength']) return `${this.getFieldLabel(controlName)} must not exceed ${control.errors['maxlength'].requiredLength} characters`;
-    if (control.errors['invalidPhone']) return 'Please enter a valid Kenyan phone number (e.g., +254 712 345 678 or 0712 345 678)';
+    if (control.errors['invalidPhone']) return 'Please enter a valid Kenyan phone number (e.g., +254 112 121 429 or 0112 121 429)';
     if (control.errors['pastDate']) return 'Please select a future date';
     if (control.errors['min']) return `Minimum ${this.getFieldLabel(controlName)} is ${control.errors['min'].min}`;
     if (control.errors['max']) return `Maximum ${this.getFieldLabel(controlName)} is ${control.errors['max'].max}`;

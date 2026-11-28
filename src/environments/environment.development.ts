@@ -4,9 +4,9 @@ export const environment = {
     name: 'Bambika Restaurant',
     tagline: 'Authentic Kenyan Flavors, Warm Hospitality',
     address: 'Westlands, Nairobi, Kenya',
-    phone: '+254 712 345 678',
+    phone: '+254 112 121 429',
     email: 'hello@bambika.co.ke',
-    whatsappNumber: '254712345678',
+    whatsappNumber: '254112121429',
     openingHours: {
       weekdays: '11:00 AM - 10:00 PM',
       weekends: '10:00 AM - 11:00 PM',
