@@ -92,3 +92,53 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--terracotta-light);
 }
+
+.cart-count-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: #c2410c;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mobile-cart-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 999px;
+  background: #18181b;
+  box-shadow: 0 8px 24px #0003;
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.mobile-cart-pill-count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c2410c;
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .mobile-cart-pill { display: none; }
+}

@@ -1,6 +1,5 @@
 <nav [class]="navbarClasses()" role="navigation" aria-label="Main navigation">
-  <div class="section-container">
-    <div class="flex items-center justify-between h-16 lg:h-20">
+  <div class="section-container flex items-center justify-between px-6 py-4">
       <!-- Logo/Brand -->
       <a
         href="#"
@@ -8,29 +7,29 @@
         [attr.aria-label]="restaurantName + ' - Home'"
         (click)="scrollToSection('hero'); $event.preventDefault()"
       >
-        <lucide-angular [img]="Utensils" class="w-9 h-9 text-terracotta" aria-hidden="true"></lucide-angular>
-        <span class="text-2xl font-display font-bold" [class]="logoClasses()">{{ restaurantName }}</span>
+        <lucide-angular [img]="Utensils" class="w-7 h-7 text-black" aria-hidden="true"></lucide-angular>
+        <span class="text-xl font-bold tracking-tight" [class]="logoClasses()">{{ restaurantName }}</span>
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-1">
+      <div class="hidden md:flex items-center gap-8">
         <a
           href="#menu"
-          class="nav-link text-warm-gray hover:text-charcoal"
+          class="nav-link text-[#545454] hover:text-black"
           (click)="scrollToSection('menu'); $event.preventDefault()"
         >
           Signature Menu
         </a>
         <a
           href="#testimonials"
-          class="nav-link text-warm-gray hover:text-charcoal"
+          class="nav-link text-[#545454] hover:text-black"
           (click)="scrollToSection('testimonials'); $event.preventDefault()"
         >
           Reviews
         </a>
         <a
           href="#reservation"
-          class="nav-link text-warm-gray hover:text-charcoal"
+          class="nav-link text-[#545454] hover:text-black"
           (click)="scrollToSection('reservation'); $event.preventDefault()"
         >
           Reserve
@@ -38,10 +37,22 @@
       </div>
 
       <!-- Desktop CTA Buttons -->
-      <div class="hidden lg:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-3">
+        <button
+          type="button"
+          (click)="openCart()"
+          class="relative btn btn-sm rounded-full border border-[#dcdcdc] bg-white text-black hover:bg-[#f3f3f3]"
+          [attr.aria-label]="'Open cart with ' + cartService.totalCount() + ' items'"
+        >
+          <lucide-angular [img]="ShoppingBag" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+          <span>Cart</span>
+          @if (cartService.totalCount() > 0) {
+            <span class="cart-count-badge" aria-hidden="true">{{ cartService.totalCount() }}</span>
+          }
+        </button>
         <button
           (click)="openWhatsApp()"
-          class="btn btn-outline btn-sm"
+          class="btn btn-sm rounded-full border border-[#dcdcdc] bg-white text-black hover:bg-[#f3f3f3]"
           [attr.aria-label]="'Order via WhatsApp'"
         >
           <lucide-angular [img]="MessageSquare" class="w-4 h-4" aria-hidden="true"></lucide-angular>
@@ -49,7 +60,7 @@
         </button>
         <button
           (click)="scrollToSection('reservation')"
-          class="btn btn-gold btn-sm"
+          class="btn btn-sm rounded-full border-0 bg-black text-white hover:bg-[#333]"
           [attr.aria-label]="'Reserve a Table'"
         >
           <lucide-angular [img]="Calendar" class="w-4 h-4" aria-hidden="true"></lucide-angular>
@@ -57,22 +68,34 @@
         </button>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button
-        class="lg:hidden p-2 rounded-xl text-charcoal hover:bg-warm-gray/10 transition-colors"
-        (click)="toggleMobileMenu()"
-        [attr.aria-expanded]="isMobileMenuOpen()"
-        [attr.aria-label]="isMobileMenuOpen() ? 'Close menu' : 'Open menu'"
-        aria-controls="mobile-menu"
-      >
-        <lucide-angular [img]="isMobileMenuOpen() ? X : Menu" class="w-6 h-6" aria-hidden="true"></lucide-angular>
-      </button>
-    </div>
+      <!-- Mobile Cart and Menu Buttons -->
+      <div class="md:hidden flex items-center gap-1">
+        <button
+          type="button"
+          class="relative p-2 rounded-full text-black hover:bg-[#f2f2f2] transition-colors"
+          (click)="openCart()"
+          [attr.aria-label]="'Open cart with ' + cartService.totalCount() + ' items'"
+        >
+          <lucide-angular [img]="ShoppingBag" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+          @if (cartService.totalCount() > 0) {
+            <span class="cart-count-badge" aria-hidden="true">{{ cartService.totalCount() }}</span>
+          }
+        </button>
+        <button
+          class="p-2 rounded-full text-black hover:bg-[#f2f2f2] transition-colors"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="isMobileMenuOpen()"
+          [attr.aria-label]="isMobileMenuOpen() ? 'Close menu' : 'Open menu'"
+          aria-controls="mobile-menu"
+        >
+          <lucide-angular [img]="isMobileMenuOpen() ? X : Menu" class="w-6 h-6" aria-hidden="true"></lucide-angular>
+        </button>
+      </div>
   </div>
 
   <!-- Mobile Menu -->
   @if (isMobileMenuOpen()) {
-    <div id="mobile-menu" class="lg:hidden animate-slide-down border-t border-warm-gray/10 px-4 sm:px-6 lg:px-8 pb-6">
+    <div id="mobile-menu" class="md:hidden animate-slide-down border-t border-stone-200 px-4 pb-6">
       <div class="flex flex-col gap-2 max-w-7xl mx-auto pt-4">
         <a
           href="#menu"
@@ -117,3 +140,16 @@
     </div>
   }
 </nav>
+
+@if (cartService.totalCount() > 0) {
+  <button
+    type="button"
+    class="mobile-cart-pill md:hidden"
+    (click)="openCart()"
+    [attr.aria-label]="'View cart with ' + cartService.totalCount() + ' items'"
+  >
+    <lucide-angular [img]="ShoppingBag" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+    <span>View cart</span>
+    <span class="mobile-cart-pill-count">{{ cartService.totalCount() }}</span>
+  </button>
+}

@@ -13,20 +13,24 @@ export function sanitizeInput(input: string): string {
   }
 
   return input
-    // Remove angle brackets
+    // Keep at most one blank line while preserving intentional note formatting.
+    .replace(/\r\n?/g, '\n')
+    .replace(/<[^>]*>/g, '')
     .replace(/[<>]/g, '')
-    // Remove curly braces
     .replace(/[{}]/g, '')
-    // Remove control characters (except newline, tab, carriage return)
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
-    // Remove script tags (case insensitive)
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    // Remove javascript: protocol
+    .replace(/[\x00-\x09\x0B-\x1F\x7F-\x9F]/g, '')
+    .replace(/\n{3,}/g, '\n\n')
     .replace(/javascript:/gi, '')
-    // Remove on* event handlers
     .replace(/\bon\w+\s*=/gi, '')
-    // Trim whitespace
     .trim();
+}
+
+export function sanitizeMpesaCode(input: string): string {
+  if (typeof input !== 'string') {
+    return '';
+  }
+
+  return input.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
 /**

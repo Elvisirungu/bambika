@@ -1,103 +1,13 @@
-import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { LucideAngularModule, Flame, Utensils, Coffee, Filter, X, Star, Leaf, WheatOff, Droplet } from 'lucide-angular';
-
-export type MenuCategory = 'all' | 'grills' | 'swahili' | 'drinks';
-
-export interface SignatureDish {
-  id: string;
-  name: string;
-  description: string;
-  price: string;
-  category: MenuCategory;
-  image: string;
-  tags: DishTag[];
-  rating: number;
-  reviewCount: number;
-  isPopular: boolean;
-}
-
-export type DishTag = 'vegetarian' | 'vegan' | 'gluten-free' | 'spicy' | 'halal' | 'chef-special' | 'serves-2';
-
-const ALL_DISHES: SignatureDish[] = [
-  {
-    id: 'nyama-choma-platter',
-    name: 'Nyama Choma Platter',
-    description: 'Succulent grilled goat ribs, kachumbari salad, ugali & signature chili sauce',
-    price: 'KES 2,850',
-    category: 'grills',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=450&fit=crop',
-    tags: ['halal', 'chef-special', 'serves-2'],
-    rating: 4.9,
-    reviewCount: 234,
-    isPopular: true
-  },
-  {
-    id: 'mishkaki-skewers',
-    name: 'Mishkaki Beef Skewers',
-    description: 'Marinated beef cubes grilled over charcoal, served with coconut rice & tamarind glaze',
-    price: 'KES 1,950',
-    category: 'grills',
-    image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&h=450&fit=crop',
-    tags: ['halal', 'spicy', 'gluten-free'],
-    rating: 4.8,
-    reviewCount: 189,
-    isPopular: true
-  },
-  {
-    id: 'swahili-fish-curry',
-    name: 'Swahili Fish Curry',
-    description: 'Fresh catch simmered in coconut-curry broth with turmeric, served with pilau rice',
-    price: 'KES 2,450',
-    category: 'swahili',
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=450&fit=crop',
-    tags: ['halal', 'gluten-free', 'chef-special'],
-    rating: 4.9,
-    reviewCount: 156,
-    isPopular: true
-  },
-  {
-    id: 'biryani-nyama',
-    name: 'Biryani Ya Nyama',
-    description: 'Fragrant basmati rice layered with spiced beef, raisins & fried onions',
-    price: 'KES 2,200',
-    category: 'swahili',
-    image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&h=450&fit=crop',
-    tags: ['halal', 'serves-2'],
-    rating: 4.7,
-    reviewCount: 142,
-    isPopular: false
-  },
-  {
-    id: 'maharagwe-ya-nazi',
-    name: 'Maharagwe Ya Nazi',
-    description: 'Creamy coconut kidney beans with aromatic spices, served with chapati & kachumbari',
-    price: 'KES 1,450',
-    category: 'swahili',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=450&fit=crop',
-    tags: ['vegetarian', 'vegan', 'halal'],
-    rating: 4.8,
-    reviewCount: 98,
-    isPopular: false
-  },
-  {
-    id: 'dawa-cocktail',
-    name: 'Dawa Cocktail',
-    description: 'Kenya\'s signature vodka-honey-lime drink with ginger & brown sugar rim',
-    price: 'KES 850',
-    category: 'drinks',
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&h=450&fit=crop',
-    tags: ['chef-special'],
-    rating: 4.9,
-    reviewCount: 312,
-    isPopular: true
-  }
-];
+import { CartService } from '../../services/cart.service';
+import { MENU_ITEMS, type DishTag, type MenuCategory, type SignatureDish } from '../../data/menu-items';
 
 const CATEGORIES: { value: MenuCategory; label: string; icon: any; count: number }[] = [
-  { value: 'all', label: 'All', icon: Utensils, count: ALL_DISHES.length },
-  { value: 'grills', label: 'Grills', icon: Flame, count: ALL_DISHES.filter(d => d.category === 'grills').length },
-  { value: 'swahili', label: 'Swahili Classics', icon: Utensils, count: ALL_DISHES.filter(d => d.category === 'swahili').length },
-  { value: 'drinks', label: 'Drinks', icon: Coffee, count: ALL_DISHES.filter(d => d.category === 'drinks').length }
+  { value: 'all', label: 'All', icon: Utensils, count: MENU_ITEMS.length },
+  { value: 'grills', label: 'Grills', icon: Flame, count: MENU_ITEMS.filter(d => d.category === 'grills').length },
+  { value: 'swahili', label: 'Swahili Classics', icon: Utensils, count: MENU_ITEMS.filter(d => d.category === 'swahili').length },
+  { value: 'drinks', label: 'Drinks', icon: Coffee, count: MENU_ITEMS.filter(d => d.category === 'drinks').length }
 ];
 
 const TAG_ICONS: Record<DishTag, any> = {
@@ -139,10 +49,12 @@ const TAG_COLORS: Record<DishTag, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     id: 'menu',
-    class: 'py-20 lg:py-32'
+    class: 'block'
   }
 })
 export class SignatureMenuComponent {
+  readonly cartService = inject(CartService);
+
   // Icons
   readonly Filter = Filter;
   readonly X = X;
@@ -162,7 +74,7 @@ export class SignatureMenuComponent {
   readonly categories = CATEGORIES;
 
   // All dishes
-  readonly allDishes = ALL_DISHES;
+  readonly allDishes = MENU_ITEMS;
 
   // Tag configs
   readonly tagIcons = TAG_ICONS;
@@ -217,5 +129,9 @@ export class SignatureMenuComponent {
 
   trackByDishId(index: number, dish: SignatureDish): string {
     return dish.id;
+  }
+
+  cartQuantity(id: string): number {
+    return this.cartService.items().find(item => item.id === id)?.quantity ?? 0;
   }
 }

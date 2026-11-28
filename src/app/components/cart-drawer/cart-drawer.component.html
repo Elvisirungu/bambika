@@ -1,0 +1,163 @@
+@if (cartService.isOpen()) {
+  <div class="cart-overlay">
+    <button class="cart-backdrop" type="button" aria-label="Close cart" (click)="closeCart()"></button>
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <header class="cart-header">
+        <div>
+          <p>Your order</p>
+          <h2 id="cart-title">Shopping cart</h2>
+        </div>
+        <button class="cart-icon-button" type="button" aria-label="Close cart" (click)="closeCart()">
+          <lucide-angular [img]="X" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+        </button>
+      </header>
+
+      <div class="cart-content">
+        @if (cartService.isEmpty()) {
+          <div class="cart-empty">
+            <lucide-angular [img]="ShoppingBag" class="w-10 h-10" aria-hidden="true"></lucide-angular>
+            <h3>Your cart is empty</h3>
+            <p>Add your favourite Bambika dishes to get started.</p>
+            <a href="#menu" (click)="closeCart()">Browse menu</a>
+          </div>
+        } @else {
+          <ul class="cart-items">
+            @for (item of cartService.items(); track item.id) {
+              <li class="cart-item">
+                <img [src]="item.image" [alt]="item.name" width="72" height="72" loading="lazy" />
+                <div class="cart-item-details">
+                  <h3>{{ item.name }}</h3>
+                  <p>KES {{ formatKes(cartService.getCanonicalPrice(item.id)) }} each</p>
+                  <div class="cart-quantity">
+                    <button type="button" [attr.aria-label]="'Remove one ' + item.name" (click)="cartService.decrement(item.id)">
+                      <lucide-angular [img]="Minus" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+                    </button>
+                    <span aria-live="polite">{{ item.quantity }}</span>
+                    <button type="button" [attr.aria-label]="'Add one ' + item.name" (click)="cartService.increment(item.id)">
+                      <lucide-angular [img]="Plus" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+                    </button>
+                  </div>
+                </div>
+                <div class="cart-item-end">
+                  <strong>KES {{ formatKes(cartService.getCanonicalPrice(item.id) * item.quantity) }}</strong>
+                  <button type="button" [attr.aria-label]="'Remove ' + item.name + ' from cart'" (click)="cartService.removeItem(item.id)">
+                    <lucide-angular [img]="Trash2" class="w-4 h-4" aria-hidden="true"></lucide-angular>
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+
+          <section class="mpesa-payment-card" aria-labelledby="mpesa-payment-title">
+            <p class="mpesa-step-label">Step 1 · Pay via M-Pesa first</p>
+            <h3 id="mpesa-payment-title">Pay the exact order amount</h3>
+            <p class="mpesa-payment-instructions">Use Send Money or Pochi la Biashara to pay Bambika Restaurant.</p>
+            <div class="mpesa-payment-amount">
+              <span>Amount to pay</span>
+              <strong>KES {{ formatKes(cartService.subtotal()) }}</strong>
+            </div>
+            <div class="mpesa-payment-recipient">
+              <div>
+                <span>Payment number</span>
+                <strong>{{ mpesaPaymentNumber }}</strong>
+              </div>
+              <button type="button" class="mpesa-copy-button" (click)="copyMpesaNumber()">
+                @if (copyStatus() === 'copied') {
+                  Copied!
+                } @else if (copyStatus() === 'failed') {
+                  Copy failed
+                } @else {
+                  Copy Number
+                }
+              </button>
+            </div>
+            @if (copyStatus() === 'failed') {
+              <p class="mpesa-copy-error" role="status">Copy was unavailable. You can select the payment number above.</p>
+            }
+          </section>
+
+          <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="sendOrder()">
+            <input class="checkout-honeypot" type="text" formControlName="websiteUrl" tabindex="-1" aria-hidden="true" autocomplete="off" />
+            <p class="mpesa-step-label">Step 2 · Confirm your M-Pesa payment</p>
+            <div class="fulfillment-toggle" role="group" aria-label="Choose order fulfillment">
+              <button type="button" [class.active]="fulfillment() === 'delivery'" [attr.aria-pressed]="fulfillment() === 'delivery'" (click)="selectFulfillment('delivery')">
+                Delivery
+              </button>
+              <button type="button" [class.active]="fulfillment() === 'pickup'" [attr.aria-pressed]="fulfillment() === 'pickup'" (click)="selectFulfillment('pickup')">
+                Pickup
+              </button>
+            </div>
+
+            <label for="customer-name">Customer name <span aria-hidden="true">*</span></label>
+            <input id="customer-name" type="text" formControlName="customerName" maxlength="60" autocomplete="name" (input)="sanitizeField('customerName', $event)" />
+            @if (checkoutForm.controls.customerName.touched && checkoutForm.controls.customerName.hasError('required')) {
+              <small>Please enter your name.</small>
+            }
+            @if (checkoutForm.controls.customerName.touched && checkoutForm.controls.customerName.hasError('minlength')) {
+              <small>Please enter at least 2 characters.</small>
+            }
+
+            @if (fulfillment() === 'delivery') {
+              <label for="delivery-area">Delivery location / area <span aria-hidden="true">*</span></label>
+              <input id="delivery-area" type="text" formControlName="deliveryArea" maxlength="100" placeholder="e.g., Westlands, Kilimani, CBD" autocomplete="address-level2" (input)="sanitizeField('deliveryArea', $event)" />
+              @if (checkoutForm.controls.deliveryArea.touched && checkoutForm.controls.deliveryArea.hasError('required')) {
+                <small>Please enter a delivery area.</small>
+              }
+              @if (checkoutForm.controls.deliveryArea.touched && checkoutForm.controls.deliveryArea.hasError('minlength')) {
+                <small>Please enter at least 2 characters.</small>
+              }
+            }
+
+            <label for="mpesa-code">M-Pesa confirmation code <span aria-hidden="true">*</span></label>
+            <input
+              id="mpesa-code"
+              type="text"
+              formControlName="mpesaCode"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="e.g., SJK82910PL"
+              [attr.aria-invalid]="checkoutForm.controls.mpesaCode.touched && checkoutForm.controls.mpesaCode.invalid"
+              aria-describedby="mpesa-code-help"
+              (input)="sanitizeMpesaCodeField($event)"
+            />
+            <small id="mpesa-code-help" [class.mpesa-code-error]="checkoutForm.controls.mpesaCode.touched && checkoutForm.controls.mpesaCode.invalid">
+              @if (checkoutForm.controls.mpesaCode.touched && checkoutForm.controls.mpesaCode.invalid) {
+                Enter a valid 10-character code using letters A–Z and digits 0–9.
+              } @else {
+                Enter the 10-character receipt code from your M-Pesa confirmation SMS.
+              }
+            </small>
+
+            <label class="payment-confirmation">
+              <input type="checkbox" formControlName="paymentConfirmed" />
+              <span>I have completed the M-Pesa payment of KES {{ formatKes(cartService.subtotal()) }} to {{ mpesaPaymentNumber }}</span>
+            </label>
+
+            <label for="order-notes">Order notes <span>(optional)</span></label>
+            <textarea id="order-notes" formControlName="orderNotes" maxlength="200" rows="3" placeholder="Anything else we should know?" (input)="sanitizeField('orderNotes', $event)"></textarea>
+            <div class="cart-subtotal">
+              <span>Subtotal</span>
+              <strong>KES {{ formatKes(cartService.subtotal()) }}</strong>
+            </div>
+            @if (checkoutError()) {
+              <p class="checkout-error" role="alert">{{ checkoutError() }}</p>
+            }
+            <button class="whatsapp-checkout" type="submit" [disabled]="!canSendPaidOrder()">
+              <lucide-angular [img]="MessageSquare" class="w-5 h-5" aria-hidden="true"></lucide-angular>
+              @if (!canSendPaidOrder() && !cooldownActive()) {
+                Send Paid Order to WhatsApp
+              } @else if (cooldownActive()) {
+                Try again in {{ cooldownSeconds() }}s
+              } @else {
+                Send Paid Order to WhatsApp
+              }
+            </button>
+            <p class="checkout-helper">{{ getOrderHelperText() }}</p>
+            <p class="checkout-note">Staff will verify your M-Pesa payment by SMS before confirming your order.</p>
+          </form>
+        }
+      </div>
+    </aside>
+  </div>
+}

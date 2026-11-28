@@ -1,7 +1,8 @@
 import { Component, computed, effect, inject, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { LucideAngularModule, Menu, X, Utensils, MessageSquare, Calendar } from 'lucide-angular';
+import { LucideAngularModule, Menu, X, Utensils, MessageSquare, Calendar, ShoppingBag } from 'lucide-angular';
 import { environment } from '../../../environments/environment';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,12 +12,13 @@ import { environment } from '../../../environments/environment';
   styleUrl: './navbar.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'fixed top-0 left-0 right-0 z-50 w-full'
+    class: 'sticky top-0 z-50 block w-full'
   }
 })
 export class NavbarComponent {
   private platformId = inject(PLATFORM_ID);
   private isBrowser = isPlatformBrowser(this.platformId);
+  readonly cartService = inject(CartService);
 
   // Icons
   readonly Menu = Menu;
@@ -24,6 +26,7 @@ export class NavbarComponent {
   readonly Utensils = Utensils;
   readonly MessageSquare = MessageSquare;
   readonly Calendar = Calendar;
+  readonly ShoppingBag = ShoppingBag;
 
   // Restaurant config from environment
   readonly restaurantName = environment.restaurant.name;
@@ -35,16 +38,14 @@ export class NavbarComponent {
 
   // Computed classes based on scroll state
   readonly navbarClasses = computed(() =>
-    `transition-all duration-300 ${
-      this.isScrolled()
-        ? 'bg-white/95 backdrop-blur-md shadow-soft border-b border-warm-gray/10'
-        : 'bg-transparent'
+    `border-b border-stone-200 bg-white/95 backdrop-blur transition-shadow duration-300 ${
+      this.isScrolled() ? 'shadow-md' : ''
     }`
   );
 
   readonly logoClasses = computed(() =>
     `font-display font-bold transition-colors duration-300 ${
-      this.isScrolled() ? 'text-charcoal' : 'text-cream'
+      this.isScrolled() ? 'text-black' : 'text-black'
     }`
   );
 
@@ -70,6 +71,11 @@ export class NavbarComponent {
 
   closeMobileMenu(): void {
     this.isMobileMenuOpen.set(false);
+  }
+
+  openCart(): void {
+    this.closeMobileMenu();
+    this.cartService.openCart();
   }
 
   scrollToSection(sectionId: string): void {

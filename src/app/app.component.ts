@@ -5,6 +5,7 @@ import { SignatureMenuComponent } from './components/signature-menu/signature-me
 import { TestimonialsComponent } from './components/testimonials/testimonials.component';
 import { ReservationComponent } from './components/reservation/reservation.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { CartDrawerComponent } from './components/cart-drawer/cart-drawer.component';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +16,8 @@ import { FooterComponent } from './components/footer/footer.component';
     SignatureMenuComponent,
     TestimonialsComponent,
     ReservationComponent,
-    FooterComponent
+    FooterComponent,
+    CartDrawerComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
